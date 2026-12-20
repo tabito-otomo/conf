@@ -1,0 +1,51 @@
+hl.window_rule({
+    name="fix-xwayland-drags",
+    match={class="^$",title="^$",xwayland=true,float=true,fullscreen=false,pin=false},
+    no_focus=true,
+})
+hl.window_rule({
+    name="suppress-maximize-events",
+    match={ class=".*"},
+    suppress_event="maximize",
+})
+hl.workspace_rule({
+    workspace="13",
+    monitor="HDMI-A-1",
+    gaps_out=0,
+    default=true,
+    persistent=1,
+})
+hl.window_rule({
+    name='fullscreen-focus',
+    match={fullscreen_state_client=1},
+    border_size=0,
+    dim_around=true,
+    no_anim=true,
+    rounding=0
+})
+hl.workspace_rule({workspace="f[1]",gaps_out=0,gaps_in=0})
+hl.window_rule({
+    name='discord',
+    match={class='discord'},
+    monitor="HDMI-A-1",
+    border_size=0,
+    decorate = false,
+    rounding=0,
+})
+hl.window_rule({
+    match={class="flameshot"},
+    no_anim=true,
+    pin=true,
+    float=true,
+    decorate=false,
+    no_blur=true,
+    no_shadow=true,
+})
+hl.window_rule({
+    match={class="flameshot",title="flameshot"},
+    move={0,0},
+})
+hl.window_rule({
+    match={ class = "flameshot", title="flameshot-pin"},
+    move={"cursor_x-(window_w*0.5)","cursor_y-(window_h*0.5)"},
+})

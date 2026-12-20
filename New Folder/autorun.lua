@@ -1,0 +1,6 @@
+hl.on("hyprland.start", function ()
+hl.exec_cmd("systemctl --user start hyprpolkitagent")
+hl.exec_cmd("waybar -c $XDG_CONFIG_HOME/hypr/waybar/config.jsonc -s $XDG_CONFIG_HOME/hypr/waybar/style.css")
+hl.exec_cmd("hyprpaper & hypridle")
+hl.exec_cmd("easyeffects & discord")
+end)
